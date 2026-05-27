@@ -6,6 +6,9 @@ from player import Player
 
 
 def main():
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     pygame.init()
     clock = pygame.time.Clock()
     dt = 0.0
@@ -19,8 +22,10 @@ def main():
             else:
                 pass
         screen.fill("black")
-        Player1.update(dt)
-        Player1.draw(screen)
+        for obj in updatable:
+            obj.update(dt)
+        for obj in drawable:
+            obj.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
